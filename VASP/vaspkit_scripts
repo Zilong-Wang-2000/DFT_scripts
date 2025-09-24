@@ -1,0 +1,4 @@
+vaspkit -task 102           # get KPOINTS
+vaspkit -task 303           # get KPATH.in
+vasp -task 251 -kprb 0.06   # get hse KPOINTS
+

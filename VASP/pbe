@@ -1,0 +1,51 @@
+# ====================== General & Global ====================================
+ISTART = 1      # Read WAVECAR if it exists
+ISPIN  = 2      # Spin-polarized calculation
+PREC   = Normal # Precision level
+LREAL  = Auto   # Auto & .FALSE.
+ENCUT  = 500    # Plane-wave cutoff energy in eV, PLEASE TEST FOR CONVERGENCE
+LWAVE  = .TRUE. # Write WAVECAR
+LCHARG = .TRUE. # Write CHGCAR
+ADDGRID= .TRUE. # Use a finer grid for augmentation charge
+
+# ====================== Parallelization (for 96 cores) ======================
+KPAR   = 8
+NCORE  = 12
+
+# ====================== Electronic Relaxation (SCF) =========================
+ALGO   = All    # Davidson algorithm, robust for GGA
+NELM   = 80     # Max number of electronic steps
+EDIFF  = 1E-06  # Convergence criterion for SCF loop
+
+# Smearing: For insulators/semiconductors use ISMEAR = 0.
+# For metals, ISMEAR = 1 or 2 is recommended.
+ISMEAR = 0      # Gaussian smearing
+SIGMA  = 0.05   # Smearing width
+
+# ====================== Magnetism Settings ==================================
+# Ensure the order and number of moments match your POSCAR file
+MAGMOM   = 8*0 4*0 4*0 24*0 24*0
+LASPH    = .TRUE.   # Non-spherical contributions, important for magnetism
+LMAXMIX  = 4      # Required for d-elements (mix up to f-states)
+GGA_COMPAT = .FALSE. # Recommended for PBE-based calculations
+
+# ====================== GGA Settings ========================================
+# GGA = PE # will Set Automatically by VASP
+
+# ====================== Static Run & DOS Settings ===========================
+NSW    = 0      # Static calculation (no ionic movement)
+IBRION = -1     # No ionic updates
+LORBIT = 11     # Write projected DOS
+NEDOS  = 2001   # Number of points for DOS
+
+# ====================== Optional Settings ===================================
+IVDW = 11     # DFT-D3 vdW correction (if needed)
+
+# # ====================== HSE06 Hybrid Functional ===================
+# LHFCALC  = .TRUE.
+# AEXX     = 0.25
+# HFSCREEN = 0.2
+# PRECFOCK = Fast      # Normal precision for Fock exchange
+# HFLMAX   = 4           (HF cut-off: 4d, 6f)
+# TIME     = 0.4
+# # LDIAG  = .TRUE.      (Diagnolise Eigenvalues)
